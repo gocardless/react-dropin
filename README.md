@@ -108,6 +108,25 @@ To trigger a new package version:
 1. Update `package.json` with the new version number (ie, v1.0.0)
 2. Push this commit to `master`, then [cut a new release][release] in GitHub
    with a tag name that matches the release (ie, v1.0.0)
+3. Approve the staged package on npm (see below)
 
-This should trigger the CI pipeline, and the new package version will appear on
-npm shortly.
+This should trigger the CI pipeline, which _stages_ the new package version on
+npm. It will not be installable until it has been approved.
+
+### Approving a staged release
+
+Releases to npm use [staged publishing][staged-publishing]: CI uploads the
+version to a staging area, and a maintainer with write access to the package
+must approve it (with 2FA) before it goes live. Either:
+
+- open the **Staged Packages** tab on the
+  [package page on npmjs.com](https://www.npmjs.com/package/@gocardless/react-dropin)
+  and click **Approve**, or
+- use the CLI (requires npm 11.15.0 or later):
+
+  ```sh
+  npm stage list @gocardless/react-dropin   # find the stage ID
+  npm stage approve <stage-id>              # prompts for 2FA, or pass --otp <code>
+  ```
+
+[staged-publishing]: https://docs.npmjs.com/staged-publishing/
