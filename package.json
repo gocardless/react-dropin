@@ -1,6 +1,6 @@
 {
   "name": "@gocardless/react-dropin",
-  "version": "0.3.6",
+  "version": "0.3.8",
   "description": "React bindings to the GoCardless Dropin checkout flow",
   "repository": "git@github.com:gocardless/react-dropin.git",
   "main": "dist/index.js",
